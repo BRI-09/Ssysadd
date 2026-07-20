@@ -1,0 +1,19 @@
+@startuml C4_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+' Layout adjustments
+LAYOUT_WITH_LEGEND()
+title System Context Diagram - NotifiED Admin Events Portal
+
+' Define Users (Actors)
+Person(admin, "Admin Coordinator", "System administrator who oversees the events, users, tags, and analytics.")
+Person(facilitator, "Facilitator", "Event organizer who submits event proposals and manages activity narrative reports.")
+
+' Define the System (The UCD Boundary)
+System(notified_system, "NotifiED Admin Events Portal", "The central platform for submitting, validating, and managing events, users, and narrative reports.")
+
+' Define Relationships (The Use Cases grouped into logical interactions)
+Rel(admin, notified_system, "Logs in, manages users/tags, manages & validates events, and views analytics", "HTTPS")
+Rel(facilitator, notified_system, "Logs in, submits events, manages owned events, and handles activity narrative reports", "HTTPS")
+
+@enduml

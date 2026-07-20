@@ -1,0 +1,38 @@
+@startuml NotifiED
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Admin Coordinator" as Admin
+actor "Facilitator" as Facilitator
+
+rectangle "NotifiED Admin Events Portal" #7DD0ED {
+    usecase "Login" as Login
+    usecase "Manage event" as ManageEvent
+    usecase "Validating Events" as ValidateEvents
+    usecase "Manage user" as ManageUser
+    usecase "Manage Tags" as ManageTags
+    usecase "View analytics dashboard" as ViewAnalytics
+    usecase "Submit Events" as SubmitEvents
+    usecase "Activity Narrative Report" as ActivityReport
+}
+
+' Actor connections to Login
+Facilitator -- Login
+Admin -- Login
+
+' Admin Coordinator connections
+Admin -- ManageEvent
+Admin -- ValidateEvents
+Admin -- ManageUser
+Admin -- ManageTags
+Admin -- ViewAnalytics
+
+' Facilitator connections
+Facilitator -- ManageEvent
+Facilitator -- ActivityReport
+
+' Include and Extend relationships
+ManageEvent ..> ValidateEvents : <<Include>>
+SubmitEvents ..> ManageEvent : <<Extend>>
+
+@enduml
